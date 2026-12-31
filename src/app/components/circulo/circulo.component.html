@@ -1,0 +1,20 @@
+<ion-card>
+  <ion-img src="assets/circulo.svg" alt="Círculo y su radio"></ion-img>
+  <ion-card-header>
+    <ion-card-title>Círculo</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    Figura cuyos puntos están a la misma distancia (radio) del centro. Perímetro: P = 2 · π · r
+
+    <ion-item>
+      <ion-input type="number" min="0" label="Radio" labelPlacement="floating"
+        [(ngModel)]="radio" (ionInput)="limpiar()"></ion-input>
+    </ion-item>
+    <ion-button expand="block" (click)="calcular()">Calcular perímetro</ion-button>
+
+    <ion-text color="success" *ngIf="perimetro !== null">
+      <h2>El perímetro es {{ perimetro | number: '1.0-2' }}</h2>
+    </ion-text>
+    <ion-text color="danger" *ngIf="error"><p>{{ error }}</p></ion-text>
+  </ion-card-content>
+</ion-card>
